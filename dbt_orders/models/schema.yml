@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: orders
+    database: workspace
+    schema: orders
+    tables:
+      - name: gold_orders
+
+models:
+  - name: fct_orders
+    description: One row per delivered order
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: is_late
+        description: 1 if delivered after the estimated date
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+  - name: late_by_state
+    description: Late delivery rate for each customer state
+    columns:
+      - name: customer_state
+        data_tests: [unique, not_null]

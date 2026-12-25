@@ -1,0 +1,7 @@
+name: dbt_orders
+version: "1.0"
+profile: dbt_orders
+
+models:
+  dbt_orders:
+    +materialized: table
